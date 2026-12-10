@@ -1,0 +1,55 @@
+# Paths below are relative to data_root. Set --data-root to use another copy.
+data_root: ../EgoMe
+annotation_dir: Annotation/converted
+split_dir: Annotation/prove_splits
+ego_feature_dir: Ego/Feature/tsp_cliplen16_stride1_fps20
+exo_feature_dir: Exo/Feature/tsp_cliplen16_stride1_fps20
+ego_text_dir: Ego/sentence_feature/bge-base-zh-v1.5
+exo_text_dir: Exo/sentence_feature/bge-base-zh-v1.5
+vocabulary: null
+
+# Architecture and feature grid.
+feature_dim: 512
+text_dim: 768
+feature_stride: 4
+feature_length: 200
+hidden_dim: 512
+num_queries: 20
+enc_layers: 2
+dec_layers: 2
+num_feature_levels: 4
+nheads: 8
+transformer_ff_dim: 2048
+transformer_dropout: 0.1
+lora_rank: 8
+lora_dropout: 0.1
+prim_beta_init: -1.0
+vocab_size: 4721
+max_caption_len: 30
+caption_dropout: 0.4
+
+# Verify and auxiliary objectives.
+pair_noise: 0.05
+order_weight: 0.5
+dvc_focal_alpha: 0.75
+dvc_focal_gamma: 1.0
+correctness_weight: 2.0
+error_weight: 4.0
+rank_weight: 0.25
+rank_margin: 0.2
+rank_negatives: 8
+video_weight: 0.25
+text_weight: 0.1
+text_temperature: 0.07
+
+# Optimization and validation.
+batch_size: 16
+eval_batch_size: 16
+workers: 1
+epochs: 50
+early_stop: 20
+learning_rate: 0.0001
+weight_decay: 0.0005
+warmup: 0.05
+grad_clip: 100.0
+seed: 44

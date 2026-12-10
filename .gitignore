@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+*.so
+.DS_Store
+.pytest_cache/
+build/
+dist/
+.venv/
+EgoMe/
+runs/
